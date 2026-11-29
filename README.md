@@ -13,15 +13,15 @@ I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft serv
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=5740c3b1407b">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=5bfdb59a4471" width="100%" alt="34 public repos · 32 original repos · 3,888 contributions · 65 active days. Profile calendar: 2025-11-30 through 2026-11-29.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=dd74ddf58fa1">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=f2102644f1e0" width="100%" alt="35 public repos · 33 original repos · 3,889 contributions · 65 active days. Profile calendar: 2025-11-30 through 2026-11-29.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=a6c280673205">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=9327b2901b80" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=fc4d73aeddd1">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=87eb4890a422" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
 </picture>
 </p>
 
@@ -34,8 +34,8 @@ I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft serv
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=4e6a8c6b3a40">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-wide.svg?v=bcc8321a7705" width="100%" alt="Contributions by weekday: seven dots comparing totals across the past 365 days.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=75903c288e5e">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-wide.svg?v=993388120134" width="100%" alt="Contributions by weekday: seven dots comparing totals across the past 365 days.">
 </picture>
 </p>
 
@@ -89,13 +89,13 @@ Minecraft infrastructure, desktop interaction, and useful web interfaces. Open a
 <details>
 <summary>Dashboard data and project descriptions</summary>
 
-Snapshot: **2026-11-29T12:58:08Z**. Profile calendar: **2025-11-30–2026-11-29**.
+Snapshot: **2026-11-29T15:40:03Z**. Profile calendar: **2025-11-30–2026-11-29**.
 
 | Metric | Value |
 | :--- | ---: |
-| Public repositories (including forks/profile) | 34 |
-| Original repositories (excluding profile) | 32 |
-| Profile contributions (365 days) | 3,888 |
+| Public repositories (including forks/profile) | 35 |
+| Original repositories (excluding profile) | 33 |
+| Profile contributions (365 days) | 3,889 |
 | Active days (365 days) | 65 |
 
 | Language | Share of code bytes |
@@ -115,7 +115,7 @@ Snapshot: **2026-11-29T12:58:08Z**. Profile calendar: **2025-11-30–2026-11-29*
 | Thursday | 458 |
 | Friday | 667 |
 | Saturday | 765 |
-| Sunday | 565 |
+| Sunday | 566 |
 
 Language share measures checked-in code, not proficiency. The calendar uses GitHub's contribution definition, which may include anonymized private activity displayed on the public profile. The current activity week is incomplete. Project artwork is conceptual.
 
@@ -141,4 +141,4 @@ Make the interface clear. Keep state explicit. Validate the real behavior. Leave
 </a>
 </p>
 
-<sub>GitHub snapshot · 2026-11-29T12:58:08Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
+<sub>GitHub snapshot · 2026-11-29T15:40:03Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
