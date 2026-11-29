@@ -11,7 +11,6 @@ import math
 import os
 import re
 import sys
-import textwrap
 import time
 import urllib.parse
 import urllib.request
@@ -23,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 SNAPSHOT = ROOT / "data" / "github.json"
+CHARTS = ("metrics", "activity", "calendar", "weekdays", "languages")
 NAVY, PANEL, BORDER = "#080e1a", "#101d30", "#25364d"
 WHITE, MUTED, CYAN, BLUE = "#edf4ff", "#a5b6cc", "#67e8f9", "#5698ff"
 LANG_COLORS = [CYAN, BLUE, "#80b5ff", "#45bda9", "#ccdffe", "#527087"]
@@ -124,6 +124,17 @@ def original_repositories(repos: list[dict], login: str, excluded: list[str]):
             and repo["name"].casefold() not in exclusions]
 
 
+def referenced_repositories(config: dict):
+    for group in config["project_groups"]:
+        for project in group["projects"]:
+            yield project["repo"]
+            for component in project.get("components", []):
+                yield component["repo"]
+    for entry in config["directory"]:
+        for project in entry["repos"]:
+            yield project["repo"]
+
+
 def collect(config: dict):
     login = config["username"]
     if not re.fullmatch(r"[A-Za-z0-9-]+", login):
@@ -157,7 +168,7 @@ def collect(config: dict):
                "archived": repo["archived"], "language": repo["language"],
                "stars": repo["stargazers_count"], "pushed_at": repo["pushed_at"]}
               for repo in sorted(repos, key=lambda repo: repo["name"].casefold())]
-    missing = {project["repo"] for project in config["projects"]} - {repo["name"] for repo in repos}
+    missing = set(referenced_repositories(config)) - {repo["name"] for repo in repos}
     if missing:
         raise ValueError(f"Selected project is not public: {', '.join(sorted(missing))}")
     return {"schema": 1, "username": profile["login"], "captured_at": now.isoformat().replace("+00:00", "Z"),
@@ -259,92 +270,40 @@ text{{font-family:Arial,'Helvetica Neue',sans-serif;fill:{WHITE};}}
     def circle(self, x, y, r, fill="none", stroke=BORDER, width=1, extra=""):
         self.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" {extra}/>')
 
-    def lines(self, x, y, value, chars, size=20, step=28, color=MUTED):
-        for i, line in enumerate(textwrap.wrap(value, width=chars, break_long_words=False, break_on_hyphens=False)):
-            self.text(x, y + i * step, line, size, color)
-
     def finish(self):
         return "\n".join(self.parts) + "\n</svg>\n"
 
 
-def polygon(c, points, fill, stroke="#47718b", width=1):
-    c.add('<polygon points="' + ' '.join(f"{x:.2f},{y:.2f}" for x,y in points) + f'" fill="{fill}" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round"/>')
-
-
-def iso(x, y, z):
-    """Shared 30-degree isometric projection for every architectural object."""
-    return (.8660254*(x-y), .5*(x+y)-z)
-
-
-def prism(c, x, y, z, dx, dy, dz, top="url(#surface)", left="#12243a", right="#19334c", stroke="#3c607c"):
-    p=lambda a,b,d: iso(x+a,y+b,z+d)
-    polygon(c, [p(0,dy,0),p(dx,dy,0),p(dx,dy,dz),p(0,dy,dz)], left, stroke)
-    polygon(c, [p(dx,0,0),p(dx,dy,0),p(dx,dy,dz),p(dx,0,dz)], right, stroke)
-    polygon(c, [p(0,0,dz),p(dx,0,dz),p(dx,dy,dz),p(0,dy,dz)], top, stroke)
-
-
-def architecture(c, x, y, scale=1):
-    c.add(f'<g transform="translate({x},{y}) scale({scale})">')
-    c.add('<ellipse cx="0" cy="67" rx="145" ry="72" fill="url(#aura)"/>')
-    for k in range(-3,4):
-        c.line(*iso(-150,k*45,-72), *iso(150,k*45,-72), "#25405b", .7, 'opacity=".5"')
-        c.line(*iso(k*45,-150,-72), *iso(k*45,150,-72), "#25405b", .7, 'opacity=".5"')
-    prism(c,-83,-83,-56,166,166,9,top="#0f2237",left="#0c1728",right="#142e45")
-    prism(c,-70,-70,-29,140,140,10,top="url(#surface)",stroke="#55829c")
-    for sign in [-1,1]:
-        for lane in [-27,0,27]:
-            pts=[iso(sign*51,lane,-18),iso(sign*60,lane,-18),iso(sign*60,lane+9,-18),iso(sign*70,lane+9,-18)]
-            c.add('<polyline points="'+' '.join(f"{xx:.2f},{yy:.2f}" for xx,yy in pts)+'" fill="none" stroke="#467a94" stroke-width="1"/>')
-    for a,b in [((-70,-70,-18),(70,-70,-18)),((70,-70,-18),(70,70,-18))]:
-        c.line(*iso(*a),*iso(*b),CYAN,2, 'class="flow"')
-    for x0,y0 in [(-58,-58),(58,-58),(-58,58),(58,58)]:
-        c.line(*iso(x0,y0,-18),*iso(x0,y0,13),"#3a7693",1,'stroke-dasharray="2 5"')
-    c.add('<g class="float">')
-    prism(c,-48,-48,16,96,96,30,top="url(#surface)",left="#12304a",right="#1d4960",stroke="#5c97b0")
-    for i in range(6):
-        px,py=iso(-35+i*14,48,26)
-        c.line(px,py,px,py+9,CYAN,2,'opacity=".7"')
-        px,py=iso(48,-35+i*14,26)
-        c.line(px,py,px,py+9,BLUE,2,'opacity=".8"')
-    c.add('<g transform="matrix(.8660254 .5 -.8660254 .5 0 -47)">')
-    c.rect(-34,-34,68,68,fill="#132f47",stroke="#5aa7bd",radius=8)
-    c.add(f'<path d="M-11,-11 L-23,0 L-11,11 M11,-11 L23,0 L11,11 M5,-17 L-5,17" fill="none" stroke="{CYAN}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    c.add('</g></g>')
-    for xx,yy in [(-132,18),(123,14),(0,131)]:
-        c.circle(xx,yy,9,fill=CYAN,stroke="none",extra='opacity=".3" filter="url(#glow)" class="soft"')
-        c.circle(xx,yy,3,fill=CYAN,stroke="none")
-    c.add('</g>')
-
-
-def hero(config, mobile):
-    w,h=(420,625) if mobile else (900,420)
-    c=Canvas(w,h,"ZpkDxGames — Tonim's developer dashboard", "Minecraft systems, developer tools, and local-first interactive apps. Layered isometric computing architecture is decorative.")
-    pad=26 if mobile else 36
-    c.circle(pad+4,36,4,CYAN,"none",extra='class="soft"')
-    c.text(pad+19,42,"TONIM / DEVELOPER",20 if mobile else 16,CYAN,cls="mono")
-    if not mobile:
-        c.text(864,42,"BASED IN BRAZIL",16,MUTED,anchor="end")
-    c.line(pad,63,w-pad,63)
-    c.text(pad,125 if mobile else 145,config['username'],43 if mobile else 64,weight=700,spacing=-2)
-    c.text(pad,179 if mobile else 209,"Minecraft worlds.",34 if mobile else 41,weight=500,spacing=-1)
-    c.text(pad,220 if mobile else 260,"Real-world tools.",34 if mobile else 41,CYAN,weight=500,spacing=-1)
-    if mobile:
-        c.text(pad,262,"Systems, software, and interfaces",21,MUTED)
-        c.text(pad,291,"with purpose.",21,MUTED)
-        architecture(c,210,411,.85)
-        c.line(pad,548,w-pad,548)
-        c.text(pad,578,"JAVA / TYPESCRIPT",20,CYAN,cls="mono")
-        c.text(pad,605,"JAVASCRIPT / BRAZIL",20,MUTED,cls="mono")
-    else:
-        c.text(pad,304,"Systems, software, and interfaces with purpose.",20,MUTED)
-        c.rect(605,83,259,255,fill="url(#glass)",stroke="#263c53",radius=14)
-        c.add('<defs><clipPath id="hero-art"><rect x="606" y="84" width="257" height="253" rx="13"/></clipPath></defs><g clip-path="url(#hero-art)">')
-        architecture(c,734,201,.78)
-        c.add('</g>')
-        c.line(pad,354,w-pad,354)
-        c.text(pad,391,"JAVA / TYPESCRIPT / JAVASCRIPT",16,CYAN,cls="mono")
-        c.text(864,391,"BUILD. REFINE. REPEAT.",16,MUTED,cls="mono",anchor="end")
-    return c.finish()
+def masthead():
+    """Draw a static decorative banner that scales without shrinking text."""
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="900" height="134" viewBox="0 0 900 134">
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#1a2230"/>
+      <stop offset="1" stop-color="#0d1626"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#536986" stroke-opacity=".26"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="133" rx="16" fill="url(#surface)" stroke="#42526a"/>
+  <path d="M29 34h4v66h-4z" fill="#91b6df"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M55 75l27-14 27 14-27 14-27-14zm0-15 27-14 27 14-27 14-27-14z" stroke="#90b7e2"/>
+    <path d="M115 67h153l27-22h150l30 22h106l28-23h171" stroke="#607e9e"/>
+    <path d="M115 82h217l24 24h134l28-24h138l26 24h118" stroke="#3b5572"/>
+  </g>
+  <g fill="none" stroke="#7897ba" stroke-width="1.5">
+    <rect x="717" y="26" width="152" height="82" rx="8" fill="url(#grid)"/>
+    <path d="M757 66l39-20 39 20-39 20-39-20z" fill="#203852"/>
+    <path d="M772 66l24-12 24 12-24 12-24-12z" stroke="#a6c6ec"/>
+  </g>
+  <g fill="#9bbce2">
+    <circle cx="269" cy="67" r="3"/><circle cx="445" cy="45" r="3"/>
+    <circle cx="581" cy="67" r="3"/><circle cx="656" cy="82" r="3"/>
+  </g>
+</svg>
+"""
 
 
 def metric_icon(c, x, y, index):
@@ -542,163 +501,84 @@ def languages(snapshot, mobile):
     return c.finish()
 
 
-def project_art(c, kind, x, y, scale=1):
-    c.add(f'<g transform="translate({x},{y}) scale({scale})">')
-    c.add('<ellipse cx="0" cy="78" rx="110" ry="36" fill="url(#aura)"/>')
-    if kind == 'servers':
-        prism(c,-65,-65,-65,130,130,7,top="#0d2238",stroke="#2a526f")
-        for z in [-38,5,48]:
-            prism(c,-45,-45,z,90,90,27,top='url(#surface)',left='#12273d',right='#1b3b53',stroke='#4e7791')
-            for v in [-21,-7,7,21]:
-                c.line(*iso(-24,v,z+27.5),*iso(24,v,z+27.5),'#3f6680',1.1)
-            for i in range(4):
-                a=iso(-28+i*15,45,z+11);b=iso(-22+i*15,45,z+11)
-                c.line(*a,*b,'#5883a0',3)
-            for i in range(2):
-                a=iso(45,-27+i*15,z+11)
-                c.circle(*a,2.6,CYAN,'none',extra='class="soft"')
-        for sign in [-1,1]:
-            c.add(f'<path d="M{sign*80},-7 L{sign*105},8 V71 L{sign*35},112" fill="none" stroke="#2c5771" stroke-width="1.5"/>')
-            c.add(f'<path d="M{sign*80},-7 L{sign*105},8 V71 L{sign*35},112" fill="none" stroke="{CYAN}" stroke-width="1.5" class="flow"/>')
-    elif kind == 'companion':
-        prism(c,-59,-45,-66,118,90,5,top='#102940',stroke='#36627f')
-        c.add('<g class="float">')
-        # One projection and shared coordinates keep all voxel faces aligned.
-        for xx in [-24,3]:
-            prism(c,xx,-13,-52,21,26,47,top='#315f86',left='#193a60',right='#25517b')
-        prism(c,-26,-16,-4,52,32,52,top='#318caa',left='#176180',right='#248ca5',stroke='#6ab0c5')
-        for xx in [-43,29]:
-            prism(c,xx,-14,1,14,28,44,top='#397894',left='#254960',right='#35748a')
-        prism(c,-24,-24,53,48,48,48,top='#2d5572',left='#1e3c57',right='#376984',stroke='#78b3c9')
-        for xx in [-13,7]:
-            polygon(c,[iso(xx,24,72),iso(xx+7,24,72),iso(xx+7,24,80),iso(xx,24,80)],CYAN,'none')
-        c.add('</g>')
-        c.add(f'<path d="M-95,-36 V-64 H-73 M73,72 H95 V44" fill="none" stroke="{CYAN}" stroke-width="1.5" opacity=".65"/>')
-    elif kind == 'dashboard':
-        c.rect(-88,-87,193,130,fill='#0c1b2e',stroke='#2e5876',radius=7)
-        c.rect(-103,-69,193,142,fill='url(#surface)',stroke='#6594ae',radius=7)
-        c.line(-102,-44,89,-44,'#547a94')
-        for i in range(3): c.circle(-88+i*11,-56,2.5,CYAN if i==0 else '#47728f','none')
-        c.rect(-93,-33,33,94,fill='#11283f',stroke='none',radius=3)
-        for i in range(5): c.line(-85,-22+i*16,-70,-22+i*16,CYAN if i==0 else '#3a5e7b',2)
-        for i in range(3):
-            c.rect(-49+i*43,-33,35,26,fill='#183951',stroke='#365b76',radius=3)
-            c.line(-41+i*43,-20,-27+i*43,-20,CYAN,3)
-        c.rect(-49,4,121,57,fill='#10243b',stroke='#2d526c',radius=3)
-        for i in range(3): c.line(-42,17+i*15,64,17+i*15,'#25435b')
-        c.add(f'<path d="M-42,47 L-26,35 L-10,41 L6,23 L22,30 L38,13 L55,20 L64,11" fill="none" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>')
-        c.circle(64,11,3,CYAN,'none',extra='class="soft"')
-        c.add('<path d="M-21,74 V90 H21 V74 M-43,95 H43" fill="none" stroke="#537f9c" stroke-width="3"/>')
-    else:
-        c.add('<ellipse cx="0" cy="5" rx="106" ry="38" transform="rotate(-28)" fill="none" stroke="#305873"/>')
-        c.add('<ellipse cx="0" cy="5" rx="106" ry="38" transform="rotate(55)" fill="none" stroke="#23415c"/>')
-        nodes=[(-76,-46),(-10,-89),(76,-43),(-90,33),(-34,83),(57,64),(0,0),(95,22)]
-        for a,b in [(0,1),(0,3),(0,6),(1,2),(1,6),(2,6),(2,7),(3,4),(3,6),(4,5),(4,6),(5,6),(5,7),(6,7)]:
-            c.line(*nodes[a],*nodes[b],'#365d7b',1.2)
-        for a,b in [(0,6),(6,5),(1,2)]: c.line(*nodes[a],*nodes[b],CYAN,1.7,'class="flow"')
-        for i,(nx,ny) in enumerate(nodes):
-            r=15 if i==6 else 7 if i%2 else 10
-            c.circle(nx,ny,r+5,fill=CYAN,stroke='none',extra='opacity=".12" filter="url(#glow)"')
-            c.circle(nx,ny,r,fill='url(#sphere)',stroke='#81d8ee',width=.7)
-        c.circle(0,0,25,stroke=CYAN,extra='class="soft" opacity=".4"')
-    c.add('</g>')
+def asset_href(name):
+    version = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
+    return f"assets/{name}?v={version}"
 
 
-def project_card(config, project, mobile):
-    title_lines=textwrap.wrap(project['title'],width=18) if len(project['title'])>20 else [project['title']]
-    body_lines=textwrap.wrap(project['description'],width=35,break_long_words=False,break_on_hyphens=False)
-    mobile_description_y=350+36*(len(title_lines)-1)
-    mobile_tag_y=mobile_description_y+27*(len(body_lines)-1)+26
-    c=Canvas(420 if mobile else 900,mobile_tag_y+56 if mobile else 300, project['title'],project['description']+' Built with '+', '.join(project['tags'])+'. Conceptual vector illustration; open the card to see the source repository.')
-    pad=26 if mobile else 36
-    c.text(pad,40,project['category'],20 if mobile else 16,CYAN,cls='mono')
-    if mobile:
-        c.rect(26,61,368,204,fill='url(#glass)',stroke='#294057',radius=10)
-        project_art(c,project['visual'],210,163,.74)
-        if len(project['title'])>20:
-            for i,line in enumerate(textwrap.wrap(project['title'],width=18)):
-                c.text(pad,309+i*36,line,31,weight=600,spacing=-.8)
-            desc_y=mobile_description_y
-        else:
-            c.text(pad,309,project['title'],32,weight=600,spacing=-.8)
-            desc_y=mobile_description_y
-        c.lines(pad,desc_y,project['description'],35,20,27)
-        ty=mobile_tag_y
-    else:
-        c.rect(601,60,263,210,fill='url(#glass)',stroke='#2c435a',radius=11)
-        project_art(c,project['visual'],733,163,.75)
-        c.text(pad,107,project['title'],35,weight=600,spacing=-1)
-        c.lines(pad,149,project['description'],50,20,29)
-        ty=237
-        c.text(818,40,'SOURCE',16,MUTED,cls='mono',anchor='end')
-        c.add(f'<path d="M844,42 L857,29 M845,29 H857 V41" fill="none" stroke="{CYAN}" stroke-width="1.5"/>')
-    tx=pad
-    for tag in project['tags']:
-        width=len(tag)*(10 if mobile else 9)+26
-        c.rect(tx,ty,width,30,fill='#102338',stroke='#29445c',radius=5)
-        c.text(tx+13,ty+(23 if mobile else 21),tag,20 if mobile else 16,MUTED)
-        tx+=width+9
-    return c.finish()
-
-
-def footer(mobile):
-    c = Canvas(420 if mobile else 900, 151 if mobile else 115,
-               "Let's build something useful", "Explore the source. Follow the build.")
-    c.text(26 if mobile else 36, 51 if mobile else 49, "Let's build something" if mobile else "Let's build something useful.", 27 if mobile else 30, weight=600, spacing=-.5)
-    if mobile:
-        c.text(26, 87, "useful.", 27, CYAN, weight=600)
-    c.text(26 if mobile else 36, 126 if mobile else 83, "Explore the source. Follow the build.", 20, MUTED)
-    if not mobile:
-        c.line(682, 58, 848, 58, "#315371", 2)
-        c.line(682, 58, 848, 58, CYAN, 2.5, extra='class="flow"')
-        c.add(f'<path d="M835,44 L850,58 L835,72" fill="none" stroke="{CYAN}" stroke-width="2.5" stroke-linecap="round"/>')
-    return c.finish()
-
-
-def picture(name, alt, config, href=None):
-    base = f"https://raw.githubusercontent.com/{config['username']}/{config['username'].lower()}/main/assets"
-    def url(variant):
-        path = ASSETS / f"{name}-{variant}.svg"
-        version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-        return f"{base}/{path.name}?v={version}"
-    html = f'''<picture>
-  <source media="(max-width: 600px)" srcset="{url('mobile')}">
-  <img src="{url('wide')}" width="100%" alt="{escape(alt, quote=True)}">
+def picture(name, alt, config):
+    # GitHub rewrites relative img src by branch, but not picture source srcset.
+    # The mobile statistics panels use the canonical published assets.
+    login = config["username"]
+    mobile = f"https://raw.githubusercontent.com/{login}/{login.lower()}/main/{asset_href(f'{name}-mobile.svg')}"
+    return f'''<picture>
+  <source media="(max-width: 600px)" srcset="{mobile}">
+  <img src="{asset_href(f'{name}-wide.svg')}" width="100%" alt="{escape(alt, quote=True)}">
 </picture>'''
-    content = f'<a href="{href}">\n{html}\n</a>' if href else html
-    return f'<p align="center">\n{content}\n</p>'
+
+
+def repository_link(login, project):
+    return f"[{project['title']}](https://github.com/{login}/{project['repo']})"
+
+
+def render_projects(config):
+    login = config["username"]
+    sections = ["## Selected projects"]
+    for group in config["project_groups"]:
+        sections.append(f"### {group['title']}")
+        items = []
+        for project in group["projects"]:
+            items.append(
+                f"- **{repository_link(login, project)}** · {project['status']}<br>\n"
+                f"  {project['description']}<br>\n"
+                f"  {project['stack']}"
+            )
+            for component in project.get("components", []):
+                items.append(
+                    f"  - **{repository_link(login, component)}** · {component['description']}<br>\n"
+                    f"    {component['stack']}"
+                )
+        sections.append("\n".join(items))
+    sections.append("## Plexon ecosystem")
+    entries = []
+    for entry in config["directory"]:
+        links = " · ".join(repository_link(login, project) for project in entry["repos"])
+        entries.append(f"- **{entry['label']}** · {entry['description']} {links}")
+    sections.append("\n".join(entries))
+    return sections
 
 
 def render(snapshot, config):
     ASSETS.mkdir(exist_ok=True)
-    all_assets = {}
-    for mobile in [False, True]:
+    all_assets = {"masthead.svg": masthead()}
+    builders = (metrics, activity, calendar_graphic, weekdays, languages)
+    for mobile in (False, True):
         variant = "mobile" if mobile else "wide"
-        for name, builder in [("hero",lambda:hero(config,mobile)), ("metrics",lambda:metrics(snapshot,mobile)),
-                              ("activity",lambda:activity(snapshot,mobile)), ("calendar",lambda:calendar_graphic(snapshot,mobile)),
-                              ("weekdays",lambda:weekdays(snapshot,mobile)), ("languages",lambda:languages(snapshot,mobile)),
-                              ("footer",lambda:footer(mobile))]:
-            all_assets[f"{name}-{variant}.svg"] = builder()
-        for project in config["projects"]:
-            all_assets[f"project-{project['visual']}-{variant}.svg"] = project_card(config,project,mobile)
+        for name, builder in zip(CHARTS, builders, strict=True):
+            all_assets[f"{name}-{variant}.svg"] = builder(snapshot, mobile)
     for name, svg in all_assets.items():
         ET.fromstring(svg)
-        (ASSETS/name).write_text(svg, encoding="utf-8")
+        (ASSETS / name).write_text(svg, encoding="utf-8")
     login = config["username"]
     overview = f"{snapshot['public_repos']} public repos · {snapshot['original_repos']} original repos · {pretty(snapshot['contributions'])} contributions · {snapshot['active_days']} active days"
-    sections = ["<!-- Generated from config/dashboard.json and the dated public snapshot. -->",
-        picture("hero", f"{login} — Tonim. Minecraft worlds. Real-world tools.", config),
-        f"I'm **{config['name']}** ({login}), a programmer based in Brazil. {config['bio']}",
-        f"[Explore repositories](https://github.com/{login}?tab=repositories) · [Portfolio]({config['portfolio']}) · [Follow the work](https://github.com/{login}?tab=followers)",
+    sections = [
+        "<!-- Generated from config/dashboard.json and the dated public snapshot. -->",
+        f"# {config['name']} · {login}",
+        f"![]({asset_href('masthead.svg')})",
+        f"**{config['role']}**",
+        config["bio"],
+        f"[Browse repositories](https://github.com/{login}?tab=repositories) · [Minecraft project portfolio]({config['portfolio']})",
+        *render_projects(config),
+        "## Public GitHub activity",
+    ]
+    charts = [
         picture("metrics", overview + f". Profile calendar: {snapshot['calendar_start']} through {snapshot['calendar_end']}.", config),
         picture("activity", "Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.", config),
         picture("calendar", "Daily contribution calendar: one tile per day, with future dates unfilled.", config),
-        picture("weekdays", "Contributions by weekday: seven dots comparing totals across the past 365 days.", config),
-        picture("languages", "Code language share across public original repositories: " + ", ".join(f"{name} {percent(share)}" for name,share in language_shares(snapshot)) + ".", config),
-        "## Selected projects", "Minecraft infrastructure, desktop interaction, and useful web interfaces. Open a card to explore its source."]
-    for project in config["projects"]:
-        sections.append(picture(f"project-{project['visual']}", project["title"]+" — "+project["description"], config, f"https://github.com/{login}/{project['repo']}"))
-    details = ["<details>", "<summary>Dashboard data and project descriptions</summary>", "",
+        picture("weekdays", "Contributions by weekday: seven dots comparing totals across 365 days.", config),
+        picture("languages", "Code language share across public original repositories: " + ", ".join(f"{name} {percent(share)}" for name, share in language_shares(snapshot)) + ".", config),
+    ]
+    details = ["<details>", "<summary>View charts, totals, and snapshot provenance</summary>", "",
         f"Snapshot: **{snapshot['captured_at']}**. Profile calendar: **{snapshot['calendar_start']}–{snapshot['calendar_end']}**.", "",
         "| Metric | Value |", "| :--- | ---: |", f"| Public repositories (including forks/profile) | {snapshot['public_repos']} |",
         f"| Original repositories (excluding profile) | {snapshot['original_repos']} |",
@@ -707,12 +587,19 @@ def render(snapshot, config):
     details += [f"| {name} | {percent(share)} |" for name, share in language_shares(snapshot)]
     details += ["", "| Weekday | Contributions (365 days) |", "| :--- | ---: |"]
     details += [f"| {name} | {pretty(value)} |" for name,value in zip(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],weekday_totals(snapshot))]
-    details += ["", "Language share measures checked-in code, not proficiency. The calendar uses GitHub's contribution definition, which may include anonymized private activity displayed on the public profile. The current activity week is incomplete. Project artwork is conceptual.", ""]
-    details += [f"- **[{project['title']}](https://github.com/{login}/{project['repo']}):** {project['description']}" for project in config["projects"]]
-    details += ["", "[Metric definitions and maintenance](docs/DASHBOARD.md)", "", "</details>"]
-    sections += ["\n".join(details), "## Build philosophy", "Make the interface clear. Keep state explicit. Validate the real behavior. Leave a path to recover.",
-        picture("footer", "Let's build something useful. Explore the source. Follow the build.", config, f"https://github.com/{login}?tab=repositories"),
-        f"<sub>GitHub snapshot · {snapshot['captured_at']} · [Refresh status](https://github.com/{login}/{login.lower()}/actions/workflows/dashboard-sync.yml)</sub>"]
+    details += [
+        "",
+        "Language share measures checked-in code. GitHub’s public calendar may include anonymized private contribution counts if the account displays them. The current week is incomplete.",
+        "",
+        f"Calendar source: **{snapshot['calendar_source']}**.",
+        "",
+        "\n\n".join(charts),
+        "",
+        f"[Metric definitions](docs/DASHBOARD.md) · [Refresh status](https://github.com/{login}/{login.lower()}/actions/workflows/dashboard-sync.yml)",
+        "",
+        "</details>",
+    ]
+    sections.append("\n".join(details))
     (ROOT/"README.md").write_text("\n\n".join(sections)+"\n", encoding="utf-8")
 
 
@@ -724,26 +611,35 @@ def check():
     assert snapshot["contributions"] == sum(day["count"] for day in days)
     assert snapshot["active_days"] == sum(day["count"] > 0 for day in days)
     assert len(snapshot["repositories"]) == snapshot["public_repos"]
+    chart_files = {f"{name}-{variant}.svg" for name in CHARTS for variant in ("mobile", "wide")}
+    expected_assets = chart_files | {"masthead.svg"}
     svg_paths = list(ASSETS.glob("*.svg"))
-    config = json.loads((ROOT/"config/dashboard.json").read_text())
-    assert len(svg_paths) == (7+len(config["projects"]))*2
+    assert {path.name for path in svg_paths} == expected_assets
     for path in svg_paths:
-        root = ET.fromstring(path.read_text())
+        content = path.read_text()
+        root = ET.fromstring(content)
         viewbox = root.attrib["viewBox"].split()
         assert viewbox[:2] == ["0", "0"]
         assert int(viewbox[2]) == (420 if "mobile" in path.stem else 900)
-        assert root.find("{http://www.w3.org/2000/svg}title") is not None
-        assert "prefers-reduced-motion:reduce" in path.read_text()
+        if path.name in chart_files:
+            assert root.find("{http://www.w3.org/2000/svg}title") is not None
+            assert "prefers-reduced-motion:reduce" in content
+        else:
+            assert not re.search(r"animation|<text", content)
         for node in root.iter():
-            assert node.tag.rsplit("}",1)[-1] not in {"script","foreignObject","image","a"}
-            assert not any(key.startswith("on") for key in node.attrib)
+            assert node.tag.rsplit("}", 1)[-1] not in {"script", "foreignObject", "image", "a"}
+            assert not any(key.startswith("on") or key.endswith("href") for key in node.attrib)
             if node.tag.endswith("}text"):
-                assert int(node.attrib["font-size"]) >= (20 if "mobile" in path.stem else 16), (path, node.text)
-    readme = (ROOT/"README.md").read_text()
-    for name, digest in re.findall(r"/assets/([\w-]+\.svg)\?v=([a-f0-9]+)", readme):
-        assert hashlib.sha256((ASSETS/name).read_bytes()).hexdigest().startswith(digest)
-    assert readme.count('<source media="(max-width: 600px)"') == 7+len(config["projects"])
-    print(f"Validated {len(svg_paths)} SVGs, full calendar coverage, metric totals, motion fallbacks, and README references.")
+                minimum_size = 20 if "mobile" in path.stem else 16
+                assert int(node.attrib["font-size"]) >= minimum_size, (path, node.text)
+    readme = (ROOT / "README.md").read_text()
+    references = re.findall(r'assets/([\w-]+\.svg)\?v=([a-f0-9]{12})', readme)
+    assert {name for name, _ in references} == expected_assets
+    for name, digest in references:
+        assert hashlib.sha256((ASSETS / name).read_bytes()).hexdigest().startswith(digest)
+    assert readme.count('<source media="(max-width: 600px)"') == len(CHARTS)
+    assert readme.index("## Selected projects") < readme.index("## Public GitHub activity")
+    print(f"Validated {len(svg_paths)} SVG assets, full calendar coverage, metric totals, and README references.")
 
 
 def main():

@@ -1,18 +1,22 @@
-# Profile dashboard
+# Profile README and dashboard
 
-A complete replacement of the previous profile layout. The visual system uses midnight navy, electric blue, cyan, a precise spacing system, layered glass surfaces, and restrained beveled edges. Native Markdown provides the introduction, links, and text alternatives. Every graphic has a 900-unit desktop layout and a separately composed 420-unit mobile layout, selected through a GitHub-compatible `picture` element at 600px.
+The profile leads with a native Markdown introduction and selected projects. A static SVG banner uses graphite, midnight navy, and muted blue. GitHub activity and its source notes sit inside a collapsible section. The portfolio text, links, and tables remain readable with images disabled.
 
-## Maintain
+## Maintain the profile
 
-Edit the biography, portfolio URL, and project selection in `config/dashboard.json`. Project descriptions are authored summaries of the public source READMEs; they deliberately avoid release or production-readiness claims. Illustrations are conceptual vector artwork, not screenshots or server telemetry.
+Edit `config/dashboard.json` for the introduction, portfolio link, project groups, and ecosystem directory. Use the public repository slug for each link. Group dashboard and service components with their parent project. Check release assets and project manifests before changing status or stack labels.
+
+Run the offline checks from the repository root.
 
 ```sh
-python3 scripts/dashboard.py --refresh
+python3 scripts/dashboard.py
 python3 scripts/dashboard.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-Rendering without `--refresh` uses the committed, dated snapshot and needs no network. The workflow refreshes twice daily and can be run manually from Actions. Source/config changes trigger the first sync. Snapshot timestamps and content-derived image URLs make updates visible without relying on a third-party statistics host.
+The first command renders from the committed snapshot. It uses no network. The second validates the checked-in README and SVGs. Commit the source and generated changes together.
+
+`python3 scripts/dashboard.py --refresh` collects a fresh public snapshot before rendering. The existing workflow runs twice daily, on selected changes to `main`, and by manual dispatch. A failed collection leaves the last good snapshot and generated profile in place. Review branches render offline, and published snapshots retain their UTC time and calendar source.
 
 ## Metric definitions
 
@@ -27,16 +31,8 @@ Rendering without `--refresh` uses the committed, dated snapshot and needs no ne
 
 The collector paginates repositories, never includes private repositories, and checks full calendar coverage. It uses GraphQL when an Actions token is available; the public HTML contribution calendar is a validated fallback. Calendar tooltips supply exact counts, never inferred counts from color levels. An unavailable API or incomplete response fails the refresh before any generated assets are replaced. The last dated snapshot stays visible.
 
-## Geometry and composition
+## Graphics and accessibility
 
-Architectural illustrations use a shared 30-degree isometric projection. Hardware faces, stacked platforms, and voxel character parts derive from the same coordinates so perspective remains consistent. Project artwork occupies a separate framed area; text and badges use aligned margins across cards. The mobile hero has its own illustration space. Native paragraph containers give neighboring panels the same GitHub spacing; chart wells, metrics, and project text zones share aligned margins.
+The banner uses a single static SVG with no embedded text. The contribution and language charts retain 900-unit wide and 420-unit mobile variants. GitHub uses the mobile chart sources at widths up to 600px. The mobile source points to the published profile assets and the wide fallback follows the README branch. Chart text is paired with descriptive alt text and native tables for headline counts, weekday totals, and language shares. The SVGs have no external scripts, fonts, or images. The charts respect reduced-motion preferences.
 
-Graph bars retain exact heights, including zero, with highlights contained inside their faces. The ring remains circular and its segment angles retain exact code shares; a lowered dark rim supplies depth. Heatmap tile shadows and highlights are decorative, and future dates remain unfilled. Mobile time axes use fewer date labels to keep the chart legible. Each contribution graphic has a separate panel, title, time window, and scale. Weekly columns, the daily map, and the weekday dot plot never overlap.
-
-## Rendering and motion
-
-SVGs contain only self-contained vector shapes, text, gradients, and CSS animations. There is no script, `foreignObject`, embedded HTML, external font, or external image. Fonts use Arial/Helvetica with a monospace system fallback for labels. All meaningful values appear immediately; motion is limited to decorative signal paths, floating hardware, and soft highlights. Column-edge highlights breathe gently over fixed bar heights; an outer ring accent rotates independently of the fixed language segments. Surface lighting fades in once, while all data values are present immediately. Breath and float effects use slower shared easing. `prefers-reduced-motion: reduce` disables motion and preserves the full design.
-
-Minimum mobile body size is 20 units on a 420-unit artboard (about 16px at 336px display width). Desktop labels are at least 16 units. Clickable project cards link to their actual repository. The README includes a native text version of the metrics and descriptions for accessibility.
-
-The repository contents were rebuilt from an empty file tree. Earlier Git history remains available for rollback.
+A public repository can appear in the project directory before a scheduled refresh counts it. The project links reflect the curated configuration and the activity totals reflect the recorded snapshot date.
