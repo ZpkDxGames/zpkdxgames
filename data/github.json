@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "username": "ZpkDxGames",
-  "captured_at": "2026-11-28T23:43:59Z",
-  "public_repos": 33,
-  "original_repos": 31,
+  "captured_at": "2026-11-29T03:32:09Z",
+  "public_repos": 34,
+  "original_repos": 32,
   "repositories": [
     {
       "name": "AI-Desktop-Companion",
@@ -39,7 +39,7 @@
       "archived": false,
       "language": null,
       "stars": 0,
-      "pushed_at": "2022-01-29T19:49:17Z"
+      "pushed_at": "2026-11-29T03:11:37Z"
     },
     {
       "name": "FluffyMachines",
@@ -84,7 +84,7 @@
       "archived": false,
       "language": "Java",
       "stars": 0,
-      "pushed_at": "2026-09-11T22:05:36Z"
+      "pushed_at": "2026-11-29T03:11:11Z"
     },
     {
       "name": "PlexonBlacksmith",
@@ -111,7 +111,7 @@
       "archived": false,
       "language": "Java",
       "stars": 0,
-      "pushed_at": "2026-09-17T23:14:16Z"
+      "pushed_at": "2026-11-29T03:10:53Z"
     },
     {
       "name": "PlexonCrates",
@@ -174,7 +174,7 @@
       "archived": false,
       "language": "Java",
       "stars": 0,
-      "pushed_at": "2026-11-22T19:50:19Z"
+      "pushed_at": "2026-11-29T03:10:43Z"
     },
     {
       "name": "PlexonPanel-Dashboard",
@@ -201,7 +201,7 @@
       "archived": false,
       "language": "Java",
       "stars": 0,
-      "pushed_at": "2026-09-13T00:09:52Z"
+      "pushed_at": "2026-11-29T03:11:20Z"
     },
     {
       "name": "PlexonRanks",
@@ -210,7 +210,7 @@
       "archived": false,
       "language": "Java",
       "stars": 0,
-      "pushed_at": "2026-09-12T15:47:58Z"
+      "pushed_at": "2026-11-29T03:11:26Z"
     },
     {
       "name": "PlexonShops",
@@ -276,6 +276,15 @@
       "pushed_at": "2026-08-31T21:03:10Z"
     },
     {
+      "name": "tonimboot-nightfall",
+      "url": "https://github.com/ZpkDxGames/tonimboot-nightfall",
+      "fork": false,
+      "archived": false,
+      "language": "Swift",
+      "stars": 0,
+      "pushed_at": "2026-11-29T02:34:38Z"
+    },
+    {
       "name": "Trabalho-III-Eng.-Prompt",
       "url": "https://github.com/ZpkDxGames/Trabalho-III-Eng.-Prompt",
       "fork": false,
@@ -300,31 +309,28 @@
       "archived": false,
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-11-28T15:39:08Z"
+      "pushed_at": "2026-11-29T03:32:00Z"
     }
   ],
   "language_bytes": {
     "Java": 9701212,
     "TypeScript": 750338,
     "JavaScript": 590597,
-    "Python": 507677,
+    "Python": 510789,
     "CSS": 231062,
     "HTML": 134851,
     "Rust": 17972,
-    "Shell": 8639,
+    "Shell": 8954,
+    "Swift": 8070,
     "PLpgSQL": 2054,
     "PowerShell": 1472
   },
   "calendar_source": "GitHub GraphQL contributionCalendar",
-  "calendar_start": "2025-11-29",
-  "calendar_end": "2026-11-28",
-  "contributions": 3873,
-  "active_days": 63,
+  "calendar_start": "2025-11-30",
+  "calendar_end": "2026-11-29",
+  "contributions": 3885,
+  "active_days": 65,
   "days": [
-    {
-      "date": "2025-11-29",
-      "count": 0
-    },
     {
       "date": "2025-11-30",
       "count": 0
@@ -1779,7 +1785,11 @@
     },
     {
       "date": "2026-11-28",
-      "count": 0
+      "count": 2
+    },
+    {
+      "date": "2026-11-29",
+      "count": 10
     }
   ]
 }
