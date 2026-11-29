@@ -1,93 +1,49 @@
 <!-- Generated from config/dashboard.json and the dated public snapshot. -->
 
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/hero-mobile.svg?v=a424a392a828">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/hero-wide.svg?v=53b3f7b5e764" width="100%" alt="ZpkDxGames — Tonim. Minecraft worlds. Real-world tools.">
-</picture>
-</p>
+# Tonim · ZpkDxGames
 
-I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft server systems, developer tools, and local-first interactive apps. My projects connect gameplay, useful automation, and interfaces that make complex systems easier to understand.
+![](assets/masthead.svg?v=10861af02dfb)
 
-[Explore repositories](https://github.com/ZpkDxGames?tab=repositories) · [Portfolio](https://ajt-portfolio.vercel.app/) · [Follow the work](https://github.com/ZpkDxGames?tab=followers)
+**Software & Systems Developer**
 
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=bb28901f0d36">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=f8b168296c76" width="100%" alt="33 public repos · 31 original repos · 3,873 contributions · 63 active days. Profile calendar: 2025-11-29 through 2026-11-28.">
-</picture>
-</p>
+I build Minecraft server infrastructure, local-first applications, and tools for operating and customizing systems.
 
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=de99ce96bb50">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=d3b3c1410a46" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=0fe043db66bb">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-wide.svg?v=5b45a247ec6e" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=4767d4494ecc">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-wide.svg?v=dc1ce3e98836" width="100%" alt="Contributions by weekday: seven dots comparing totals across the past 365 days.">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=4639b51e1f9a">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-wide.svg?v=914ca2737c70" width="100%" alt="Code language share across public original repositories: Java 81.2%, TypeScript 6.3%, JavaScript 4.9%, Python 4.2%, CSS 1.9%, Other 1.4%.">
-</picture>
-</p>
+[Browse repositories](https://github.com/ZpkDxGames?tab=repositories) · [Minecraft project portfolio](https://tonim-lp.vercel.app/)
 
 ## Selected projects
 
-Minecraft infrastructure, desktop interaction, and useful web interfaces. Open a card to explore its source.
+### Minecraft server infrastructure
 
-<p align="center">
-<a href="https://github.com/ZpkDxGames/PlexonPanel">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-servers-mobile.svg?v=a31f89c79f76">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-servers-wide.svg?v=acb08aab8b4d" width="100%" alt="PlexonPanel — A coordinated control plane for Paper servers: pairing, telemetry, host agents, and recovery tooling.">
-</picture>
-</a>
-</p>
+- **[PlexonPanel](https://github.com/ZpkDxGames/PlexonPanel)** · Published release<br>
+  A control plane for Paper fleets. The Paper plugin handles telemetry and in-game operations, while a Linux host companion handles service control, backups, and recovery.<br>
+  Java · Paper · Linux
+  - **[PlexonPanel Dashboard](https://github.com/ZpkDxGames/PlexonPanel-Dashboard)** · The browser interface for pairing servers, inspecting telemetry, and reviewing operator actions.<br>
+    TypeScript · Next.js · React
+- **[PlexonCore](https://github.com/ZpkDxGames/PlexonCore)** · Published release<br>
+  The shared runtime for Plexon gameplay plugins, with event routing, lifecycle management, and SQLite-backed block-origin tracking.<br>
+  Java · Paper · SQLite
 
-<p align="center">
-<a href="https://github.com/ZpkDxGames/AI-Desktop-Companion">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-companion-mobile.svg?v=a3c50ab36d39">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-companion-wide.svg?v=37a629c2ce6e" width="100%" alt="Desktop Companion — A local-first Windows companion that brings Minecraft skins to life with 3D animation and expressive eyes.">
-</picture>
-</a>
-</p>
+### Applications and system customization
 
-<p align="center">
-<a href="https://github.com/ZpkDxGames/PlexonPanel-Dashboard">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-dashboard-mobile.svg?v=7ed9f5e1ab06">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-dashboard-wide.svg?v=4fb4dedc774d" width="100%" alt="Plexon Command Center — A responsive operations interface for server pairing, observability, and the PlexonPanel control plane.">
-</picture>
-</a>
-</p>
+- **[Neural Core](https://github.com/ZpkDxGames/Neural-Core-Dashboard)** · Foundation alpha<br>
+  A local-first knowledge dashboard that imports conversation archives, stores them in the browser, and lets me explore them in a 3D graph.<br>
+  TypeScript · Next.js · IndexedDB
+- **[Desktop Companion](https://github.com/ZpkDxGames/AI-Desktop-Companion)** · Unsigned Windows alpha<br>
+  A Windows desktop companion and web studio that animate Minecraft skins. The desktop build supports on-demand local text chat through Ollama.<br>
+  Tauri · Three.js · Vite
+- **[TonimBoot Nightfall](https://github.com/ZpkDxGames/tonimboot-nightfall)** · Theme assets available<br>
+  An OpenCanopy boot-picker theme with original artwork, reproducible asset packaging, and documented USB testing and rollback.<br>
+  OpenCore · Swift · Python
 
-<p align="center">
-<a href="https://github.com/ZpkDxGames/Neural-Core-Dashboard">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-network-mobile.svg?v=e6e5ce4bf135">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/project-network-wide.svg?v=333800b769c1" width="100%" alt="Neural Core — A personal knowledge network for conversation archives, with an interactive 3D graph and browser-local storage.">
-</picture>
-</a>
-</p>
+## Plexon ecosystem
+
+- **Gameplay plugins** · Chat, walk-through blocks, and player-owned shops. [PlexonChats](https://github.com/ZpkDxGames/PlexonChats) · [GhostBlocks](https://github.com/ZpkDxGames/GhostBlocks) · [PlexonShops](https://github.com/ZpkDxGames/PlexonShops)
+- **Planning tools** · A browser-based Minecraft utility workspace. [PlexonQoL](https://github.com/ZpkDxGames/PlexonQoL)
+
+## Public GitHub activity
 
 <details>
-<summary>Dashboard data and project descriptions</summary>
+<summary>View charts, totals, and snapshot provenance</summary>
 
 Snapshot: **2026-11-28T23:43:59Z**. Profile calendar: **2025-11-29–2026-11-28**.
 
@@ -117,28 +73,35 @@ Snapshot: **2026-11-28T23:43:59Z**. Profile calendar: **2025-11-29–2026-11-28*
 | Saturday | 763 |
 | Sunday | 552 |
 
-Language share measures checked-in code, not proficiency. The calendar uses GitHub's contribution definition, which may include anonymized private activity displayed on the public profile. The current activity week is incomplete. Project artwork is conceptual.
+Language share measures checked-in code. GitHub’s public calendar may include anonymized private contribution counts if the account displays them. The current week is incomplete.
 
-- **[PlexonPanel](https://github.com/ZpkDxGames/PlexonPanel):** A coordinated control plane for Paper servers: pairing, telemetry, host agents, and recovery tooling.
-- **[Desktop Companion](https://github.com/ZpkDxGames/AI-Desktop-Companion):** A local-first Windows companion that brings Minecraft skins to life with 3D animation and expressive eyes.
-- **[Plexon Command Center](https://github.com/ZpkDxGames/PlexonPanel-Dashboard):** A responsive operations interface for server pairing, observability, and the PlexonPanel control plane.
-- **[Neural Core](https://github.com/ZpkDxGames/Neural-Core-Dashboard):** A personal knowledge network for conversation archives, with an interactive 3D graph and browser-local storage.
+Calendar source: **GitHub GraphQL contributionCalendar**.
 
-[Metric definitions and maintenance](docs/DASHBOARD.md)
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=bb28901f0d36">
+  <img src="assets/metrics-wide.svg?v=f8b168296c76" width="100%" alt="33 public repos · 31 original repos · 3,873 contributions · 63 active days. Profile calendar: 2025-11-29 through 2026-11-28.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=de99ce96bb50">
+  <img src="assets/activity-wide.svg?v=d3b3c1410a46" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=0fe043db66bb">
+  <img src="assets/calendar-wide.svg?v=5b45a247ec6e" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=4767d4494ecc">
+  <img src="assets/weekdays-wide.svg?v=dc1ce3e98836" width="100%" alt="Contributions by weekday: seven dots comparing totals across 365 days.">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=4639b51e1f9a">
+  <img src="assets/languages-wide.svg?v=914ca2737c70" width="100%" alt="Code language share across public original repositories: Java 81.2%, TypeScript 6.3%, JavaScript 4.9%, Python 4.2%, CSS 1.9%, Other 1.4%.">
+</picture>
+
+[Metric definitions](docs/DASHBOARD.md) · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)
 
 </details>
-
-## Build philosophy
-
-Make the interface clear. Keep state explicit. Validate the real behavior. Leave a path to recover.
-
-<p align="center">
-<a href="https://github.com/ZpkDxGames?tab=repositories">
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/footer-mobile.svg?v=bd03c1031ec7">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/footer-wide.svg?v=95998446f245" width="100%" alt="Let&#x27;s build something useful. Explore the source. Follow the build.">
-</picture>
-</a>
-</p>
-
-<sub>GitHub snapshot · 2026-11-28T23:43:59Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
