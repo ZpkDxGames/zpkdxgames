@@ -1,81 +1,41 @@
 {
   "username": "ZpkDxGames",
   "name": "Tonim",
-  "role": "Software & Systems Developer",
-  "bio": "I build Minecraft server infrastructure, local-first applications, and tools for operating and customizing systems.",
-  "portfolio": "https://tonim-lp.vercel.app/",
+  "bio": "I build Minecraft server systems, developer tools, and local-first interactive apps. My projects connect gameplay, useful automation, and interfaces that make complex systems easier to understand.",
+  "portfolio": "https://ajt-portfolio.vercel.app/",
   "exclude_languages": ["zpkdxgames"],
-  "project_groups": [
+  "projects": [
     {
-      "title": "Minecraft server infrastructure",
-      "projects": [
-        {
-          "repo": "PlexonPanel",
-          "title": "PlexonPanel",
-          "status": "Published release",
-          "description": "A control plane for Paper fleets. The Paper plugin handles telemetry and in-game operations, while a Linux host companion handles service control, backups, and recovery.",
-          "stack": "Java · Paper · Linux",
-          "components": [
-            {
-              "repo": "PlexonPanel-Dashboard",
-              "title": "PlexonPanel Dashboard",
-              "description": "The browser interface for pairing servers, inspecting telemetry, and reviewing operator actions.",
-              "stack": "TypeScript · Next.js · React"
-            }
-          ]
-        },
-        {
-          "repo": "PlexonCore",
-          "title": "PlexonCore",
-          "status": "Published release",
-          "description": "The shared runtime for Plexon gameplay plugins, with event routing, lifecycle management, and SQLite-backed block-origin tracking.",
-          "stack": "Java · Paper · SQLite"
-        }
-      ]
+      "repo": "PlexonPanel",
+      "title": "PlexonPanel",
+      "category": "MINECRAFT / SERVER SYSTEMS",
+      "description": "A coordinated control plane for Paper servers: pairing, telemetry, host agents, and recovery tooling.",
+      "tags": ["Java", "Paper", "Linux"],
+      "visual": "servers"
     },
     {
-      "title": "Applications and system customization",
-      "projects": [
-        {
-          "repo": "Neural-Core-Dashboard",
-          "title": "Neural Core",
-          "status": "Foundation alpha",
-          "description": "A local-first knowledge dashboard that imports conversation archives, stores them in the browser, and lets me explore them in a 3D graph.",
-          "stack": "TypeScript · Next.js · IndexedDB"
-        },
-        {
-          "repo": "AI-Desktop-Companion",
-          "title": "Desktop Companion",
-          "status": "Unsigned Windows alpha",
-          "description": "A Windows desktop companion and web studio that animate Minecraft skins. The desktop build supports on-demand local text chat through Ollama.",
-          "stack": "Tauri · Three.js · Vite"
-        },
-        {
-          "repo": "tonimboot-nightfall",
-          "title": "TonimBoot Nightfall",
-          "status": "Theme assets available",
-          "description": "An OpenCanopy boot-picker theme with original artwork, reproducible asset packaging, and documented USB testing and rollback.",
-          "stack": "OpenCore · Swift · Python"
-        }
-      ]
-    }
-  ],
-  "directory": [
-    {
-      "label": "Gameplay plugins",
-      "description": "Chat, walk-through blocks, and player-owned shops.",
-      "repos": [
-        { "repo": "PlexonChats", "title": "PlexonChats" },
-        { "repo": "GhostBlocks", "title": "GhostBlocks" },
-        { "repo": "PlexonShops", "title": "PlexonShops" }
-      ]
+      "repo": "AI-Desktop-Companion",
+      "title": "Desktop Companion",
+      "category": "DESKTOP / 3D INTERACTION",
+      "description": "A local-first Windows companion that brings Minecraft skins to life with 3D animation and expressive eyes.",
+      "tags": ["JavaScript", "Three.js", "Tauri"],
+      "visual": "companion"
     },
     {
-      "label": "Planning tools",
-      "description": "A browser-based Minecraft utility workspace.",
-      "repos": [
-        { "repo": "PlexonQoL", "title": "PlexonQoL" }
-      ]
+      "repo": "PlexonPanel-Dashboard",
+      "title": "Plexon Command Center",
+      "category": "WEB / OPERATIONS INTERFACE",
+      "description": "A responsive operations interface for server pairing, observability, and the PlexonPanel control plane.",
+      "tags": ["TypeScript", "React", "Vite"],
+      "visual": "dashboard"
+    },
+    {
+      "repo": "Neural-Core-Dashboard",
+      "title": "Neural Core",
+      "category": "LOCAL-FIRST / KNOWLEDGE GRAPH",
+      "description": "A personal knowledge network for conversation archives, with an interactive 3D graph and browser-local storage.",
+      "tags": ["TypeScript", "Next.js", "WebGL"],
+      "visual": "network"
     }
   ]
 }
