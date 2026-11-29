@@ -71,7 +71,7 @@ class DataTests(unittest.TestCase):
                         {"weeks":[{"contributionDays":days}]}}}}}
             raise AssertionError(f'Unexpected request: {url}')
         config={"username":"ZpkDxGames","exclude_languages":["zpkdxgames"],
-                "project_groups":[{"projects":[{"repo":"Example"}]}], "directory":[]}
+                "projects":[{"repo":"Example"}]}
         with patch.object(dashboard,'fetch',side_effect=fake_fetch), patch.dict(dashboard.os.environ,{'GITHUB_TOKEN':'test-token'}):
             snapshot=dashboard.collect(config)
         self.assertEqual(snapshot['contributions'],365)
@@ -79,13 +79,6 @@ class DataTests(unittest.TestCase):
         self.assertEqual(snapshot['calendar_source'],'GitHub GraphQL contributionCalendar')
         self.assertEqual(snapshot['language_bytes'],{'Java':100})
         self.assertIn('<svg',dashboard.calendar_graphic(snapshot,False))
-
-    def test_public_references_include_components_and_directory(self):
-        config = {
-            "project_groups": [{"projects": [{"repo": "Panel", "components": [{"repo": "Dashboard"}]}]}],
-            "directory": [{"repos": [{"repo": "Module"}]}],
-        }
-        self.assertEqual(list(dashboard.referenced_repositories(config)), ["Panel", "Dashboard", "Module"])
 
     def test_weekday_totals_cross_year_and_preserve_calendar_sum(self):
         snapshot={"days":[{"date":"2025-12-28","count":8},
