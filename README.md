@@ -13,36 +13,36 @@ I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft serv
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=6acbdbe2b5b3">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=b035672a0ff9" width="100%" alt="34 public repos · 32 original repos · 3,893 contributions · 67 active days. Profile calendar: 2025-12-07 through 2026-12-06.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=5c07e317d889">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=27339f107e2c" width="100%" alt="34 public repos · 32 original repos · 3,932 contributions · 71 active days. Profile calendar: 2025-12-08 through 2026-12-07.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=763d13daa87d">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=5f1921b7b33d" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=81f15324bdfa">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=192de8f8eeff" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=6a06fcd1f8c9">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-wide.svg?v=7882fda01197" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=6df87af90bfc">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-wide.svg?v=9bb722fb4521" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=74e9fc5f4022">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-wide.svg?v=0a5668f77d28" width="100%" alt="Contributions by weekday: seven dots comparing totals across the past 365 days.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-mobile.svg?v=038ed137a88c">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/weekdays-wide.svg?v=0e5046d641ba" width="100%" alt="Contributions by weekday: seven dots comparing totals across the past 365 days.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=8dc9a72937e9">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-wide.svg?v=bc7866a42141" width="100%" alt="Code language share across public original repositories: Java 78.9%, TypeScript 8.7%, JavaScript 4.9%, Python 4.2%, CSS 1.9%, Other 1.4%.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=1525c8b041f5">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-wide.svg?v=680ac888bbb0" width="100%" alt="Code language share across public original repositories: Java 72.0%, TypeScript 16.4%, JavaScript 4.4%, Python 3.8%, CSS 2.1%, Other 1.3%.">
 </picture>
 </p>
 
@@ -89,33 +89,33 @@ Minecraft infrastructure, desktop interaction, and useful web interfaces. Open a
 <details>
 <summary>Dashboard data and project descriptions</summary>
 
-Snapshot: **2026-12-06T15:46:23Z**. Profile calendar: **2025-12-07–2026-12-06**.
+Snapshot: **2026-12-07T00:20:23Z**. Profile calendar: **2025-12-08–2026-12-07**.
 
 | Metric | Value |
 | :--- | ---: |
 | Public repositories (including forks/profile) | 34 |
 | Original repositories (excluding profile) | 32 |
-| Profile contributions (365 days) | 3,893 |
-| Active days (365 days) | 67 |
+| Profile contributions (365 days) | 3,932 |
+| Active days (365 days) | 71 |
 
 | Language | Share of code bytes |
 | :--- | ---: |
-| Java | 78.9% |
-| TypeScript | 8.7% |
-| JavaScript | 4.9% |
-| Python | 4.2% |
-| CSS | 1.9% |
-| Other | 1.4% |
+| Java | 72.0% |
+| TypeScript | 16.4% |
+| JavaScript | 4.4% |
+| Python | 3.8% |
+| CSS | 2.1% |
+| Other | 1.3% |
 
 | Weekday | Contributions (365 days) |
 | :--- | ---: |
 | Monday | 664 |
-| Tuesday | 327 |
+| Tuesday | 341 |
 | Wednesday | 446 |
-| Thursday | 458 |
-| Friday | 667 |
-| Saturday | 765 |
-| Sunday | 566 |
+| Thursday | 461 |
+| Friday | 671 |
+| Saturday | 773 |
+| Sunday | 576 |
 
 Language share measures checked-in code, not proficiency. The calendar uses GitHub's contribution definition, which may include anonymized private activity displayed on the public profile. The current activity week is incomplete. Project artwork is conceptual.
 
@@ -141,4 +141,4 @@ Make the interface clear. Keep state explicit. Validate the real behavior. Leave
 </a>
 </p>
 
-<sub>GitHub snapshot · 2026-12-06T15:46:23Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
+<sub>GitHub snapshot · 2026-12-07T00:20:23Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
