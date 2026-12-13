@@ -13,22 +13,22 @@ I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft serv
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=bc7b6290ba9f">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=360991bfae12" width="100%" alt="35 public repos · 33 original repos · 3,932 contributions · 72 active days. Profile calendar: 2025-12-13 through 2026-12-12.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-mobile.svg?v=9d1e6ea61812">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/metrics-wide.svg?v=b51db872ab17" width="100%" alt="35 public repos · 33 original repos · 3,932 contributions · 72 active days. Profile calendar: 2025-12-14 through 2026-12-13.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=83132fed4e93">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=183b9a65a364" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-mobile.svg?v=1bc9c7a9bbac">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/activity-wide.svg?v=9f97e135910e" width="100%" alt="Weekly contribution totals: twelve columns on a linear scale. Current week is in progress.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=c61a8be4042a">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-wide.svg?v=4261e95acffc" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-mobile.svg?v=3ad43c2490d9">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/calendar-wide.svg?v=7559bf1aa972" width="100%" alt="Daily contribution calendar: one tile per day, with future dates unfilled.">
 </picture>
 </p>
 
@@ -41,8 +41,8 @@ I'm **Tonim** (ZpkDxGames), a programmer based in Brazil. I build Minecraft serv
 
 <p align="center">
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=6004113a11bd">
-  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-wide.svg?v=30adac75058e" width="100%" alt="Code language share across public original repositories: Java 67.2%, TypeScript 22.0%, JavaScript 4.1%, Python 3.6%, CSS 2.0%, Other 1.2%.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-mobile.svg?v=84012e1bb1ec">
+  <img src="https://raw.githubusercontent.com/ZpkDxGames/zpkdxgames/main/assets/languages-wide.svg?v=ee06bfc3e705" width="100%" alt="Code language share across public original repositories: Java 65.5%, TypeScript 22.2%, JavaScript 4.0%, Python 3.8%, CSS 2.0%, Other 2.5%.">
 </picture>
 </p>
 
@@ -89,7 +89,7 @@ Minecraft infrastructure, desktop interaction, and useful web interfaces. Open a
 <details>
 <summary>Dashboard data and project descriptions</summary>
 
-Snapshot: **2026-12-12T22:24:23Z**. Profile calendar: **2025-12-13–2026-12-12**.
+Snapshot: **2026-12-13T21:52:03Z**. Profile calendar: **2025-12-14–2026-12-13**.
 
 | Metric | Value |
 | :--- | ---: |
@@ -100,12 +100,12 @@ Snapshot: **2026-12-12T22:24:23Z**. Profile calendar: **2025-12-13–2026-12-12*
 
 | Language | Share of code bytes |
 | :--- | ---: |
-| Java | 67.2% |
-| TypeScript | 22.0% |
-| JavaScript | 4.1% |
-| Python | 3.6% |
+| Java | 65.5% |
+| TypeScript | 22.2% |
+| JavaScript | 4.0% |
+| Python | 3.8% |
 | CSS | 2.0% |
-| Other | 1.2% |
+| Other | 2.5% |
 
 | Weekday | Contributions (365 days) |
 | :--- | ---: |
@@ -141,4 +141,4 @@ Make the interface clear. Keep state explicit. Validate the real behavior. Leave
 </a>
 </p>
 
-<sub>GitHub snapshot · 2026-12-12T22:24:23Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
+<sub>GitHub snapshot · 2026-12-13T21:52:03Z · [Refresh status](https://github.com/ZpkDxGames/zpkdxgames/actions/workflows/dashboard-sync.yml)</sub>
