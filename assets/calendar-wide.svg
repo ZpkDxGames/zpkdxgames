@@ -301,7 +301,7 @@ text{font-family:Arial,'Helvetica Neue',sans-serif;fill:#edf4ff;}
 <rect x="788" y="277" width="19" height="19" rx="3" fill="#20334a" stroke="none" />
 <path d="M791,278.5 L804,278.5" fill="none" stroke="#d9f7ff" stroke-width="0.8" opacity=".18"/>
 <rect x="788" y="304" width="19" height="19" rx="3" fill="#050b14" stroke="none" />
-<rect x="788" y="302" width="19" height="19" rx="3" fill="#1c4f77" stroke="none" />
+<rect x="788" y="302" width="19" height="19" rx="3" fill="#2779a8" stroke="none" />
 <path d="M791,303.5 L804,303.5" fill="none" stroke="#d9f7ff" stroke-width="0.8" opacity=".18"/>
 <text x="801.0" y="134" font-size="16" font-weight="400" class="" text-anchor="middle" style="fill:#a5b6cc">14 Dec</text>
 <text x="378" y="167" font-size="16" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">Mon</text>
