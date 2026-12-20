@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="496" viewBox="0 0 900 496" role="img" aria-labelledby="title desc">
-<title id="title">Repository language mix</title><desc id="desc">Language bytes from public original repositories, excluding this profile. Java: 65.5%; TypeScript: 22.2%; JavaScript: 4.0%; Python: 3.8%; CSS: 2.0%; Other: 2.5%. Ring angles and bar lengths encode exact shares; motion is decorative.</desc>
+<title id="title">Repository language mix</title><desc id="desc">Language bytes from public original repositories, excluding this profile. Java: 63.1%; TypeScript: 23.0%; Python: 4.1%; JavaScript: 3.9%; Go: 2.4%; Other: 3.5%. Ring angles and bar lengths encode exact shares; motion is decorative.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111e31"/><stop offset=".55" stop-color="#080e1a"/><stop offset="1" stop-color="#102337"/></linearGradient>
   <linearGradient id="accent"><stop stop-color="#5698ff"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
@@ -47,12 +47,12 @@ text{font-family:Arial,'Helvetica Neue',sans-serif;fill:#edf4ff;}
 <circle cx="182" cy="254" r="115" fill="none" stroke="#2d465e" stroke-width="1" />
 <circle cx="182" cy="254" r="73" fill="url(#glass)" stroke="#35536d" stroke-width="1" />
 <circle cx="182" cy="254" r="94" fill="none" stroke="#172c43" stroke-width="26" />
-<circle cx="182" cy="254" r="94" fill="none" stroke="#67e8f9" stroke-width="26" data-share="0.654688802136717" stroke-dasharray="386.671920 590.619419" stroke-dashoffset="0.000000" transform="rotate(-90 182 254)"/>
-<circle cx="182" cy="254" r="94" fill="none" stroke="#5698ff" stroke-width="26" data-share="0.22182526723750676" stroke-dasharray="131.014310 590.619419" stroke-dashoffset="-386.671920" transform="rotate(-90 182 254)"/>
-<circle cx="182" cy="254" r="94" fill="none" stroke="#80b5ff" stroke-width="26" data-share="0.04027625619254876" stroke-dasharray="23.787939 590.619419" stroke-dashoffset="-517.686230" transform="rotate(-90 182 254)"/>
-<circle cx="182" cy="254" r="94" fill="none" stroke="#45bda9" stroke-width="26" data-share="0.0382747327828906" stroke-dasharray="22.605800 590.619419" stroke-dashoffset="-541.474169" transform="rotate(-90 182 254)"/>
-<circle cx="182" cy="254" r="94" fill="none" stroke="#ccdffe" stroke-width="26" data-share="0.020246879937219693" stroke-dasharray="11.958200 590.619419" stroke-dashoffset="-564.079970" transform="rotate(-90 182 254)"/>
-<circle cx="182" cy="254" r="94" fill="none" stroke="#527087" stroke-width="26" data-share="0.024688061713117198" stroke-dasharray="14.581249 590.619419" stroke-dashoffset="-576.038170" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#67e8f9" stroke-width="26" data-share="0.6311196794862741" stroke-dasharray="372.751538 590.619419" stroke-dashoffset="0.000000" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#5698ff" stroke-width="26" data-share="0.23005211120474597" stroke-dasharray="135.873244 590.619419" stroke-dashoffset="-372.751538" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#80b5ff" stroke-width="26" data-share="0.040891759660738373" stroke-dasharray="24.151467 590.619419" stroke-dashoffset="-508.624783" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#45bda9" stroke-width="26" data-share="0.03876888978862059" stroke-dasharray="22.897659 590.619419" stroke-dashoffset="-532.776250" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#ccdffe" stroke-width="26" data-share="0.024039706415453208" stroke-dasharray="14.198317 590.619419" stroke-dashoffset="-555.673909" transform="rotate(-90 182 254)"/>
+<circle cx="182" cy="254" r="94" fill="none" stroke="#527087" stroke-width="26" data-share="0.035127853444167724" stroke-dasharray="20.747192 590.619419" stroke-dashoffset="-569.872226" transform="rotate(-90 182 254)"/>
 <defs><mask id="ring-face"><circle cx="182" cy="254" r="94" fill="none" stroke="white" stroke-width="26"/></mask></defs>
 <circle cx="182" cy="254" r="108" fill="url(#polish)" stroke="none" stroke-width="1" mask="url(#ring-face)" class="reveal"/>
 <circle cx="182" cy="254" r="108" fill="none" stroke="#b9efff" stroke-width="0.7" opacity=".35"/>
@@ -60,49 +60,49 @@ text{font-family:Arial,'Helvetica Neue',sans-serif;fill:#edf4ff;}
 <circle cx="0" cy="0" r="115" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="30 692.5663103256525" opacity=".8"/>
 </g></g>
 <text x="182" y="245" font-size="22" font-weight="400" class="" text-anchor="middle" style="fill:#a5b6cc">Java</text>
-<text x="182" y="286" font-size="36" font-weight="600" class="" text-anchor="middle" style="fill:#edf4ff" letter-spacing="-1">65.5%</text>
+<text x="182" y="286" font-size="36" font-weight="600" class="" text-anchor="middle" style="fill:#edf4ff" letter-spacing="-1">63.1%</text>
 <text x="182" y="394" font-size="16" font-weight="400" class="mono" text-anchor="middle" style="fill:#a5b6cc">LEADING LANGUAGE</text>
 <rect x="352" y="104" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="122" r="4.5" fill="#67e8f9" stroke="none" stroke-width="1" />
 <text x="382" y="129" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">Java</text>
-<text x="850" y="129" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">65.5%</text>
+<text x="850" y="129" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">63.1%</text>
 <rect x="366" y="139" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="139" width="316.86938023417105" height="5" rx="2" fill="#67e8f9" stroke="none" data-language-share="0.654688802136717"/>
-<rect x="366" y="139" width="316.86938023417105" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="139" width="305.4619248713567" height="5" rx="2" fill="#67e8f9" stroke="none" data-language-share="0.6311196794862741"/>
+<rect x="366" y="139" width="305.4619248713567" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <rect x="352" y="158" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="176" r="4.5" fill="#5698ff" stroke="none" stroke-width="1" />
 <text x="382" y="183" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">TypeScript</text>
-<text x="850" y="183" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">22.2%</text>
+<text x="850" y="183" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">23.0%</text>
 <rect x="366" y="193" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="193" width="107.36342934295327" height="5" rx="2" fill="#5698ff" stroke="none" data-language-share="0.22182526723750676"/>
-<rect x="366" y="193" width="107.36342934295327" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="193" width="111.34522182309705" height="5" rx="2" fill="#5698ff" stroke="none" data-language-share="0.23005211120474597"/>
+<rect x="366" y="193" width="111.34522182309705" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <rect x="352" y="212" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="230" r="4.5" fill="#80b5ff" stroke="none" stroke-width="1" />
-<text x="382" y="237" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">JavaScript</text>
-<text x="850" y="237" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">4.0%</text>
+<text x="382" y="237" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">Python</text>
+<text x="850" y="237" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">4.1%</text>
 <rect x="366" y="247" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="247" width="19.4937079971936" height="5" rx="2" fill="#80b5ff" stroke="none" data-language-share="0.04027625619254876"/>
-<rect x="366" y="247" width="19.4937079971936" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="247" width="19.791611675797373" height="5" rx="2" fill="#80b5ff" stroke="none" data-language-share="0.040891759660738373"/>
+<rect x="366" y="247" width="19.791611675797373" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <rect x="352" y="266" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="284" r="4.5" fill="#45bda9" stroke="none" stroke-width="1" />
-<text x="382" y="291" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">Python</text>
-<text x="850" y="291" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">3.8%</text>
+<text x="382" y="291" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">JavaScript</text>
+<text x="850" y="291" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">3.9%</text>
 <rect x="366" y="301" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="301" width="18.52497066691905" height="5" rx="2" fill="#45bda9" stroke="none" data-language-share="0.0382747327828906"/>
-<rect x="366" y="301" width="18.52497066691905" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="301" width="18.764142657692368" height="5" rx="2" fill="#45bda9" stroke="none" data-language-share="0.03876888978862059"/>
+<rect x="366" y="301" width="18.764142657692368" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <rect x="352" y="320" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="338" r="4.5" fill="#ccdffe" stroke="none" stroke-width="1" />
-<text x="382" y="345" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">CSS</text>
-<text x="850" y="345" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">2.0%</text>
+<text x="382" y="345" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">Go</text>
+<text x="850" y="345" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">2.4%</text>
 <rect x="366" y="355" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="355" width="9.799489889614332" height="5" rx="2" fill="#ccdffe" stroke="none" data-language-share="0.020246879937219693"/>
-<rect x="366" y="355" width="9.799489889614332" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="355" width="11.635217905079353" height="5" rx="2" fill="#ccdffe" stroke="none" data-language-share="0.024039706415453208"/>
+<rect x="366" y="355" width="11.635217905079353" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <rect x="352" y="374" width="512" height="46" rx="7" fill="url(#glass)" stroke="#263c53" />
 <circle cx="368" cy="392" r="4.5" fill="#527087" stroke="none" stroke-width="1" />
 <text x="382" y="399" font-size="20" font-weight="500" class="" text-anchor="start" style="fill:#edf4ff">Other</text>
-<text x="850" y="399" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">2.5%</text>
+<text x="850" y="399" font-size="20" font-weight="400" class="" text-anchor="end" style="fill:#a5b6cc">3.5%</text>
 <rect x="366" y="409" width="484" height="5" rx="2" fill="#071322" stroke="none" />
-<rect x="366" y="409" width="11.949021869148725" height="5" rx="2" fill="#527087" stroke="none" data-language-share="0.024688061713117198"/>
-<rect x="366" y="409" width="11.949021869148725" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
+<rect x="366" y="409" width="17.001881066977177" height="5" rx="2" fill="#527087" stroke="none" data-language-share="0.035127853444167724"/>
+<rect x="366" y="409" width="17.001881066977177" height="1.2" rx="1" fill="#e0faff" stroke="none" opacity=".35"/>
 <text x="36" y="468" font-size="16" font-weight="400" class="" text-anchor="start" style="fill:#a5b6cc">Language share, not proficiency.</text>
 </svg>

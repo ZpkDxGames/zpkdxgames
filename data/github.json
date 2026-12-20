@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "username": "ZpkDxGames",
-  "captured_at": "2026-12-19T21:27:04Z",
+  "captured_at": "2026-12-20T12:32:32Z",
   "public_repos": 35,
   "original_repos": 33,
   "repositories": [
@@ -162,7 +162,7 @@
       "name": "PlexonPanel",
       "url": "https://github.com/ZpkDxGames/PlexonPanel",
       "fork": false,
-      "archived": false,
+      "archived": true,
       "language": "Java",
       "stars": 0,
       "pushed_at": "2026-11-29T13:00:14Z"
@@ -171,7 +171,7 @@
       "name": "PlexonPanel-Dashboard",
       "url": "https://github.com/ZpkDxGames/PlexonPanel-Dashboard",
       "fork": false,
-      "archived": false,
+      "archived": true,
       "language": "TypeScript",
       "stars": 0,
       "pushed_at": "2026-11-22T00:40:24Z"
@@ -289,9 +289,9 @@
       "url": "https://github.com/ZpkDxGames/TonimPanel",
       "fork": false,
       "archived": false,
-      "language": "Go",
+      "language": "TypeScript",
       "stars": 0,
-      "pushed_at": "2026-12-19T16:38:33Z"
+      "pushed_at": "2026-12-20T04:23:16Z"
     },
     {
       "name": "Trabalho-III-Eng.-Prompt",
@@ -318,16 +318,16 @@
       "archived": false,
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-19T12:26:40Z"
+      "pushed_at": "2026-12-19T21:27:08Z"
     }
   ],
   "language_bytes": {
-    "Java": 9629030,
-    "TypeScript": 3262561,
-    "JavaScript": 592375,
-    "Python": 562937,
-    "CSS": 297787,
-    "Go": 186207,
+    "Java": 9651996,
+    "TypeScript": 3518290,
+    "Python": 625376,
+    "JavaScript": 592910,
+    "Go": 367650,
+    "CSS": 360326,
     "HTML": 135102,
     "Rust": 17972,
     "Shell": 12230,
@@ -336,15 +336,11 @@
     "PowerShell": 1472
   },
   "calendar_source": "GitHub GraphQL contributionCalendar",
-  "calendar_start": "2025-12-20",
-  "calendar_end": "2026-12-19",
-  "contributions": 3932,
-  "active_days": 72,
+  "calendar_start": "2025-12-21",
+  "calendar_end": "2026-12-20",
+  "contributions": 3935,
+  "active_days": 73,
   "days": [
-    {
-      "date": "2025-12-20",
-      "count": 0
-    },
     {
       "date": "2025-12-21",
       "count": 0
@@ -1800,6 +1796,10 @@
     {
       "date": "2026-12-19",
       "count": 0
+    },
+    {
+      "date": "2026-12-20",
+      "count": 3
     }
   ]
 }
